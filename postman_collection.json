@@ -1,0 +1,313 @@
+{
+	"info": {
+		"_postman_id": "026c6450-dc7a-42b3-8158-16fbc41bf612",
+		"name": "SmartFarm (Graduate)",
+		"description": "Postman collection to verify SmartFarm API (Graduate).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "41346203"
+	},
+	"item": [
+		{
+			"name": "GET sensors",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/api/sensors",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"sensors"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST sensor (valid)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"location\": \"North Field\", \"type\": \"temperature\", \"status\": \"active\"}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/sensors",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"sensors"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST sensor (invalid) → 400",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"location\": \"x\", \"type\": \"wrong\", \"status\": \"on\"}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/sensors",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"sensors"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET sensor 1 readings",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/api/sensors/1/readings",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"sensors",
+						"1",
+						"readings"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST reading for sensor 1",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"timestamp\": \"2025-11-08T10:00:00Z\", \"value\": 23.7}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/sensors/1/readings",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"sensors",
+						"1",
+						"readings"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET readings (paged + filtered)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/api/readings?type=humidity&minValue=10&maxValue=60&page=1&limit=2",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"readings"
+					],
+					"query": [
+						{
+							"key": "type",
+							"value": "humidity"
+						},
+						{
+							"key": "minValue",
+							"value": "10"
+						},
+						{
+							"key": "maxValue",
+							"value": "60"
+						},
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "limit",
+							"value": "2"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET readings (out-of-range page)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/api/readings?page=999&limit=10",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"readings"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "999"
+						},
+						{
+							"key": "limit",
+							"value": "10"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET readings (invalid query → 400)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/api/readings?limit=1000",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"readings"
+					],
+					"query": [
+						{
+							"key": "limit",
+							"value": "1000"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET sensor 999 (404)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/api/sensors/999",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"sensors",
+						"999"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET /api/fail (500)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/api/fail",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"fail"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PUT /api/sensors/1 — Update Sensor (Valid)",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "PUT /api/sensors/1 — Invalid Update (400)PUT /api/sensors/1 — Invalid Update (400)",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "DELETE /api/sensors/1 — Delete Sensor",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "DELETE /api/sensors/999 — Delete Non-Existent Sensor (404)",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		}
+	]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "smartfarm-express-grad",
+  "version": "1.0.0",
+  "description": "SmartFarm REST API (Graduate version) with pagination, filtering, and centralized error middleware.",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "start:5000": "PORT=5000 node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "joi": "^17.13.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}
